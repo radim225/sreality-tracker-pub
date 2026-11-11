@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Claude Code worktrees live here: they are checkouts of this repo, not content.
+.claude/
+
+# Historical scrape dumps. Stored as Actions artifacts, not committed.
+snapshots/
+
+# Listing photos are not stored in the public tree.
+photos/
