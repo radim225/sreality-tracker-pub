@@ -1,0 +1,16 @@
+# GitHub Pages (Jekyll) -- whitelist published files.
+#
+# Pages otherwise publish the repo root. This site only needs the dashboard
+# and the JSON the page fetches at runtime. Everything else (Python sources,
+# AGENTS.md, docs/, pool/, photos/, fixtures/, reports/, tests, …) stays off
+# the public web.
+
+include:
+  - index.html
+  - dashboard.html
+  - gone_archive.json
+
+# "*" / "**/*" plus the include list is a whitelist (see pages_size.py).
+exclude:
+  - "*"
+  - "**/*"
