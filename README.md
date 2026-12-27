@@ -1,12 +1,27 @@
-# Sreality Tracker
+# Sreality Tracker · monitoring pražského trhu s bydlením
 
-Sledovač inzerátů a nabídkových cen bydlení v Praze. GitHub Action má plán
-každé **4 hodiny**: stáhne vybrané inzeráty, srovnávací byty a garáže, uloží
-snapshot a publikuje dashboard přes GitHub Pages. Sleduje dvě oblasti,
-**Vysočany** a **Jinonice**. Samostatná sekce novostaveb pokrývá byty 4+kk/5+kk
-u U Kříže; denní workflow archivuje ceníky developerů a porovnává je se Sreality.
+Které byty zlevnily, které se vrátily do nabídky a co se změnilo za poslední týden?
+Python porovnává nabídky ze Sreality, Bezrealitek a iDNES ve Vysočanech a Jinonicích
+a sleduje také ceníky developerů. Výsledkem je přehled změn pro člověka, který by
+jinak musel opakovaně procházet jednotlivé portály.
 
-**Živý dashboard:** <https://radim225.github.io/sreality-tracker-cv/>
+**[Otevřít týdenní report](reports/2026-W44.md)** · [Měsíční souhrn](reports/2026-10-souhrn.md) · [Kód sběru](scrape.py)
+
+Týdenní report z 2. listopadu 2026 pracuje s 3 272 inzeráty v třicetidenním okně.
+Zmizení nabídky tracker ověřuje na detailu inzerátu a nepovažuje ho za potvrzený prodej.
+
+### Jak si prohlédnout dashboard
+
+Tento repozitář obsahuje uloženou verzi projektu. Po stažení a rozbalení repozitáře
+spusť v jeho kořenové složce následující příkaz a otevři [lokální dashboard](http://127.0.0.1:8765/).
+
+```bash
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+
+K prohlížení uložených dat nepotřebuješ token ani nový sběr dat.
+Níže popsané plánované běhy a správcovské funkce patří k provozní verzi.
+Ve veřejné kopii nejsou soubory GitHub Actions ani automatické aktualizace.
 
 ---
 
@@ -25,7 +40,7 @@ u U Kříže; denní workflow archivuje ceníky developerů a porovnává je se 
 
 ## Jak to běží (automatizace)
 
-GitHub Action [`.github/workflows/scrape.yml`](.github/workflows/scrape.yml):
+GitHub Action `.github/workflows/scrape.yml`:
 
 - **Cron** `0 */4 * * *` → plán každé 4 hodiny (skutečný start může GitHub
   Actions posunout).
@@ -37,7 +52,7 @@ GitHub Action [`.github/workflows/scrape.yml`](.github/workflows/scrape.yml):
 - Po scrapu zkopíruje `dashboard.html` → `index.html`, commitne a pushne do `main`.
   Push do `main` automaticky přebuildí GitHub Pages, takže se aktualizuje stejný odkaz.
 
-Workflow [`.github/workflows/developers.yml`](.github/workflows/developers.yml)
+Workflow `.github/workflows/developers.yml`
 spouští ceníky developerů denně v **05:30 UTC**, otestuje parsery a uloží jejich
 snapshoty do `developers/`.
 
@@ -220,7 +235,7 @@ Zapsat jde třemi cestami, stejně jako sledované inzeráty:
 2. **Lokálně** – `python set_override.py '{"id":"123","floor_area_sqm":32}'`
    a `python delete_override.py 123`.
 3. **Z dashboardu** – formulář v detailu inzerátu, karta „Opravy“, stejný
-   GitHub PAT v `localStorage` (`gh_pat`) a `workflow_dispatch` jako u sledovaných.
+   GitHub PAT v paměti stránky a `workflow_dispatch` jako u sledovaných.
    Stránka je veřejná, žádný PIN.
 
 Chybějící pole v záznamu znamená „nech parser“.
